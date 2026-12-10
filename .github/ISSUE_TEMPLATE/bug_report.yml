@@ -1,0 +1,32 @@
+name: Problem report
+description: A steering rule, template, hook or script that did the wrong thing
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Redact environment host names and client module names before posting.
+  - type: input
+    id: versions
+    attributes:
+      label: Service Studio version and MCP contract
+      placeholder: "11.55.100, contract 3"
+    validations:
+      required: true
+  - type: input
+    id: part
+    attributes:
+      label: Which part
+      placeholder: "o11-spec-workflow.md, o11snap.py 0.1.3, design template ..."
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Agent output, tool calls or script output
+      render: text

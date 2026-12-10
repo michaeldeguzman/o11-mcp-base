@@ -1,0 +1,49 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "O11: check every applyModelApiCode result",
+      "description": "Reminder after each write. Steering states the same rule; this catches misses in long sessions. Not yet run on a build.",
+      "trigger": "PostToolUse",
+      "matcher": "applyModelApiCode",
+      "action": {
+        "type": "agent",
+        "prompt": "Before the next call, check the applyModelApiCode result: exceptionMessage empty, mutatedOmlPath not empty, no validationMessages entry whose type is Error (case-insensitive). All three empty means a sidecar crash: bisect, don't retry. Then read the element back with a get* tool and confirm its Name. Confirm the lambda was saved in Lambdas/ with its exact text."
+      },
+      "enabled": true
+    },
+    {
+      "name": "O11: publish only on an explicit yes",
+      "description": "Reminder before omlPublish. Not yet run on a build.",
+      "trigger": "PreToolUse",
+      "matcher": "omlPublish",
+      "action": {
+        "type": "agent",
+        "prompt": "Only publish if the user asked for this publish in this conversation, after the last merge. If not, don't call omlPublish: ask the user. Publish acts on the live module, so merge first."
+      },
+      "enabled": true
+    },
+    {
+      "name": "O11: no reference refresh inside an edit session",
+      "description": "Reminder before omlRefreshReferences. Not yet run on a build.",
+      "trigger": "PreToolUse",
+      "matcher": "omlRefreshReferences",
+      "action": {
+        "type": "agent",
+        "prompt": "omlRefreshReferences belongs outside an edit session. If startOmlEditSession has run since the last endOmlEditSession, don't refresh: merge, end the session, then refresh. With unmerged edits it throws them away for good."
+      },
+      "enabled": true
+    },
+    {
+      "name": "O11: nothing is discarded without asking",
+      "description": "Reminder before omlReset and endOmlEditSession. Not yet run on a build.",
+      "trigger": "PreToolUse",
+      "matcher": "omlReset|endOmlEditSession",
+      "action": {
+        "type": "agent",
+        "prompt": "This call throws away any edits applied since the last merge, for good. Call it only if the last applyModelApiCode was merged with merged: true, or the user asked to discard. Never end a session you didn't start in this conversation without asking."
+      },
+      "enabled": true
+    }
+  ]
+}

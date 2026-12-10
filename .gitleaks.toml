@@ -1,0 +1,9 @@
+title = "O11 SDD Base"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "OutSystems UI block names in the vendored docs reference. Each block's \"key\" field repeats its own name, such as Adaptive/Columns2. These are identifiers, not secrets."
+targetRules = ["generic-api-key"]
+paths = ['''^vendor/outsystems-ui/docs-ai/osui\.blocks\.json$''']

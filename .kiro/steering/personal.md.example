@@ -1,0 +1,10 @@
+---
+inclusion: always
+---
+
+Copy this file to personal.md (ignored by git) and edit it. Your own additions to project.md.
+
+- Target: my own O11 development environment. Other environments only when the project steering names the module and I ask.
+- My Service Studio MCP server is registered as `servicestudio` at http://127.0.0.1:41820/mcp.
+- Run Python scripts with `python3` (3.10 or later).
+- Folders not to read: <add any that hold client or private material>.

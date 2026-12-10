@@ -1,0 +1,39 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Model diff scripts compile and start
+        run: |
+          python -m py_compile kiro/skills/o11-model-diff/scripts/*.py
+          python kiro/skills/o11-model-diff/scripts/o11snap.py --help > /dev/null
+          python kiro/skills/o11-model-diff/scripts/o11diff.py --help > /dev/null
+      - name: JSON files parse
+        run: |
+          for f in .kiro/hooks/*.json .kiro/settings/mcp.json.example; do python -m json.tool "$f" > /dev/null; done
+      - name: Shell script syntax
+        run: bash -n scripts/vendor.sh
+      - name: No local-only files committed
+        run: |
+          for f in .kiro/settings/mcp.json .kiro/steering/personal.md; do
+            if git ls-files --error-unmatch "$f" > /dev/null 2>&1; then echo "$f must not be committed"; exit 1; fi
+          done
+      - name: No secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

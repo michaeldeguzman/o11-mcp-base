@@ -1,0 +1,12 @@
+.DS_Store
+*.swp
+.idea/
+.vscode/
+node_modules/
+__pycache__/
+.pytest_cache/
+.kiro/steering/personal.md
+.kiro/settings/mcp.json
+
+# Local backups
+.backup-*/
