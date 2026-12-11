@@ -87,7 +87,7 @@ This base was written against contract 3 (upstream commit 7b4936f, December 2026
 | `vendor/outsystems-ui/` (only `docs-ai/` and `LICENSE`) | [OutSystems/outsystems-ui](https://github.com/OutSystems/outsystems-ui) | BSD 3-Clause, OutSystems |
 | `vendor/spec-first-tdd/` | [donnieprakoso/spec-first-tdd](https://github.com/donnieprakoso/spec-first-tdd) | MIT, Donnie Prakoso |
 | `.kiro/`, `kiro/skills/o11-model-diff/`, `templates/`, `scripts/`, `e2e/`, `MODEL-DIFF.md`, this README | Written by me. The usage record, scaffold and templates are adapted from SDD Base | MIT |
-| `kiro/skills/servicestudio-ui-macos/` | Copied from [servicestudio-ui-macos](https://github.com/michaeldeguzman/servicestudio-ui-macos) 0.2.0, written by me | MIT (servicestudio-ui-macos licence) |
+| `kiro/skills/servicestudio-ui-macos/` | Copied from [servicestudio-ui-macos](https://github.com/michaeldeguzman/servicestudio-ui-macos) 0.2.1, written by me | MIT (servicestudio-ui-macos licence) |
 
 Ideas taken from elsewhere: the baseline step borrows from brownfield Spec Kit workflows, which capture a codebase's existing patterns before planning. The layer rules follow OutSystems' Architecture Canvas.
 
