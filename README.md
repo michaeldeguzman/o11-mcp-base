@@ -21,10 +21,10 @@ It uses the official skill from [OutSystems/outsystems11-mcp](https://github.com
 | `.kiro/steering/o11-testing.md` | Manual (`#o11-testing`) | Read-back, BDDFramework and Playwright checks, and when to use which |
 | `.kiro/steering/sftdd.md` | Manual (`#sftdd`) | Spec-First TDD for the Playwright tests in `e2e/` |
 | `.kiro/steering/outsystems-ui.md` | Manual (`#outsystems-ui`) | OutSystems UI references in `vendor/outsystems-ui/docs-ai/` |
-| `.kiro/steering/service-studio-ui.md` | Manual (`#service-studio-ui`) | Hands the steps the MCP can't do (connect, Manage Dependencies, create app or module) to ss-vision-mcp on macOS, if installed, and sets it up for Kiro. The server stays a separate repo; its skill is copied into `kiro/skills/servicestudio-ui-macos/` |
+| `.kiro/steering/service-studio-ui.md` | Manual (`#service-studio-ui`) | Hands the steps the MCP can't do (connect, Manage Dependencies, create app or module) to the servicestudio-ui-macos server on macOS, if installed, and sets it up for Kiro. The server stays a separate repo; its skill is copied into `kiro/skills/servicestudio-ui-macos/` |
 | `.kiro/hooks/o11-guardrails.json` | Hook | Reminders after each write and before publish, reference refresh, reset and end of session. Not yet run on a build |
 | `kiro/skills/o11-model-diff/` | Skill | Snapshots the module before and after each task through a script, and reports changes by element against the task's scope. See [MODEL-DIFF.md](MODEL-DIFF.md) |
-| `kiro/skills/servicestudio-ui-macos/` | Skill | Copy of ss-vision-mcp's skill: playbooks for the Service Studio UI steps on macOS. Needs the ss-vision-mcp server. When ss-vision-mcp updates its skill, copy it here again |
+| `kiro/skills/servicestudio-ui-macos/` | Skill | Copy of the skill from the servicestudio-ui-macos repo: playbooks for the Service Studio UI steps on macOS. Needs the servicestudio-ui-macos server from the same repo. When the repo updates the skill, copy it here again |
 | `templates/` | | Requirements, change-requirements and design templates, and the files the project scaffold creates |
 | `vendor/` | | Read-only copies: the official O11 skill, OutSystems UI `docs-ai`, spec-first-tdd. Filled by `scripts/vendor.sh` |
 
@@ -36,7 +36,7 @@ There is no status watcher, unlike SDD Base. On O11 every tool call returns when
 - Service Studio 11.55.91 or later, with its MCP server (contract 3 in this base)
 - git and bash, for `scripts/vendor.sh`
 - Python 3.10 or later, only for the opt-in model diff
-- Optional, macOS only: [ss-vision-mcp](https://github.com/michaeldeguzman/ss-vision-mcp), for the steps the Service Studio MCP can't do
+- Optional, macOS only: [servicestudio-ui-macos](https://github.com/michaeldeguzman/servicestudio-ui-macos), for the steps the Service Studio MCP can't do
 
 ## Setup
 
@@ -48,12 +48,12 @@ Use it as one root of a multi-root Kiro workspace, with your project as the othe
    git clone https://github.com/michaeldeguzman/o11-mcp-base.git "O11 SDD Base"
    ```
 3. **Refresh `vendor/` (optional).** The repo already carries the copies listed in `vendor/SOURCES.txt`. To take the latest, run `bash scripts/vendor.sh`. It clones the official O11 skill from upstream main and records the commit in `vendor/SOURCES.txt`. Add `--sdd-base "<path to SDD Base>"` to copy OutSystems UI and spec-first-tdd from SDD Base instead of cloning them.
-4. **Install the skills for Kiro.** Copy `vendor/outsystems11-mcp/servicestudio-mcp-oml` and `kiro/skills/o11-model-diff` into `~/.kiro/skills/`. On macOS with ss-vision-mcp installed, also copy `kiro/skills/servicestudio-ui-macos`. The folder name must match the skill's `name`. Start a new Kiro session afterwards, since skills load when a session starts.
+4. **Install the skills for Kiro.** Copy `vendor/outsystems11-mcp/servicestudio-mcp-oml` and `kiro/skills/o11-model-diff` into `~/.kiro/skills/`. On macOS with the servicestudio-ui-macos server installed, also copy `kiro/skills/servicestudio-ui-macos`. The folder name must match the skill's `name`. Start a new Kiro session afterwards, since skills load when a session starts.
 5. **Register the server.** Add it to `~/.kiro/settings/mcp.json`. Kiro uses `url` with no `type` field:
    ```json
    { "mcpServers": { "servicestudio": { "url": "http://127.0.0.1:41820/mcp" } } }
    ```
-   `.kiro/settings/mcp.json.example` shows the same entry with ss-vision-mcp added. A workspace `.kiro/settings/mcp.json` is ignored by git, so host names and trust settings in it stay on your machine.
+   `.kiro/settings/mcp.json.example` shows the same entry with the servicestudio-ui-macos server added (disabled until you set its path and host). A workspace `.kiro/settings/mcp.json` is ignored by git, so host names and trust settings in it stay on your machine.
 6. **Open the workspace.** Add `O11 SDD Base` and your project folder to one Kiro workspace. Approve the connection prompt in Service Studio when the agent first calls it.
 7. **Personal rules (optional).** Copy `.kiro/steering/personal.md.example` to `.kiro/steering/personal.md`, which is ignored by git, and put your own rules there: your server name, your Python, folders not to read.
 
@@ -87,7 +87,7 @@ This base was written against contract 3 (upstream commit 7b4936f, December 2026
 | `vendor/outsystems-ui/` (only `docs-ai/` and `LICENSE`) | [OutSystems/outsystems-ui](https://github.com/OutSystems/outsystems-ui) | BSD 3-Clause, OutSystems |
 | `vendor/spec-first-tdd/` | [donnieprakoso/spec-first-tdd](https://github.com/donnieprakoso/spec-first-tdd) | MIT, Donnie Prakoso |
 | `.kiro/`, `kiro/skills/o11-model-diff/`, `templates/`, `scripts/`, `e2e/`, `MODEL-DIFF.md`, this README | Written by me. The usage record, scaffold and templates are adapted from SDD Base | MIT |
-| `kiro/skills/servicestudio-ui-macos/` | Copied from [ss-vision-mcp](https://github.com/michaeldeguzman/ss-vision-mcp) 0.1.23, written by me | MIT (ss-vision-mcp licence) |
+| `kiro/skills/servicestudio-ui-macos/` | Copied from [servicestudio-ui-macos](https://github.com/michaeldeguzman/servicestudio-ui-macos) 0.2.0, written by me | MIT (servicestudio-ui-macos licence) |
 
 Ideas taken from elsewhere: the baseline step borrows from brownfield Spec Kit workflows, which capture a codebase's existing patterns before planning. The layer rules follow OutSystems' Architecture Canvas.
 

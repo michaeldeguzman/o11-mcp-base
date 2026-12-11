@@ -3,8 +3,8 @@
     "servicestudio": {
       "url": "http://127.0.0.1:41820/mcp"
     },
-    "ss-vision": {
-      "command": "/absolute/path/to/ss-vision-mcp/.build/release/ss-vision-mcp",
+    "servicestudio-ui-macos": {
+      "command": "/absolute/path/to/servicestudio-ui-macos/.build/release/servicestudio-ui-macos",
       "args": [],
       "env": {
         "SS_ALLOWED_ENVS": "your-dev-env.outsystemscloud.com"
